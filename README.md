@@ -106,7 +106,11 @@ npm run install:all
    ```bash
    mysql -u root -p < schema.sql
    ```
-2. Copy `.env.example` to `.env` and fill in your MySQL credentials:
+   if Error pops up try:
+   ```bash
+   Get-Content schema.sql | mysql -u root -p
+   ```
+3. Copy `.env.example` to `.env` and fill in your MySQL credentials:
    ```bash
    cp .env.example .env
    ```
