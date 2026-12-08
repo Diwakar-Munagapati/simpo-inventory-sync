@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simpo.ai // FDE Pilot Pack — Option 1: Legacy Inventory Sync &amp; Order Portal</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --canvas: #e9eff6;
+
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+
+      --amber: #d97706;
+      --amber-dark: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+
+      --red: #dc2626;
+      --red-dark: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--canvas);
+      line-height: 1.42;
+      font-size: 12px;
+      padding: 72px 16px 40px;
+    }
+
+    code, .mono {
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+    }
+
+    /* ============================================================
+       FLOATING INTERACTIVE TOOLBAR (Screen Only)
+       ============================================================ */
+    .screen-toolbar {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(10px);
+      color: #f8fafc;
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      max-width: calc(100vw - 24px);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .toolbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      padding-right: 8px;
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
+      white-space: nowrap;
+    }
+
+    .toolbar-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+
+    .toolbar-nav {
+      display: flex;
+      gap: 4px;
+    }
+
+    .toolbar-link {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .toolbar-link:hover,
+    .toolbar-link.active {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-left: 8px;
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn-print:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-print:active {
+      transform: scale(0.98);
+    }
+
+    .toolbar-hint {
+      font-size: 10px;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       A4 SHEET LAYOUT (Screen + Exact Print)
+       ============================================================ */
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 24px;
+      padding: 14mm;
+      background: var(--surface);
+      border-radius: 6px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1), 0 1px 3px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .sheet-body {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .page-break {
+      page-break-after: always;
+      break-after: page;
+    }
+
+    /* ============================================================
+       HEADER BANNERS
+       ============================================================ */
+    .exec-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 13px 16px;
+      position: relative;
+      overflow: hidden;
+      border-left: 5px solid var(--blue);
+    }
+
+    .exec-banner::after {
+      content: "";
+      position: absolute;
+      right: -30px;
+      top: -30px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.22) 0%, rgba(37, 99, 235, 0) 70%);
+      pointer-events: none;
+    }
+
+    .banner-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+
+    .eyebrow {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #93c5fd;
+    }
+
+    .org-pill {
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      white-space: nowrap;
+    }
+
+    .exec-banner h1 {
+      font-size: 17.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .banner-meta {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 10.5px;
+      color: #cbd5e1;
+    }
+
+    .banner-meta strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .sop-banner {
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1px solid var(--blue-border);
+      border-left: 5px solid var(--emerald);
+      border-radius: 8px;
+      padding: 12px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sop-eyebrow {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald-dark);
+      margin-bottom: 3px;
+    }
+
+    .sop-banner h1 {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .sop-subtitle {
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .sop-badge-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .status-pill.emerald {
+      background: var(--emerald-bg);
+      color: var(--emerald-dark);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .status-pill.blue {
+      background: var(--blue-bg);
+      color: var(--blue-dark);
+      border: 1px solid var(--blue-border);
+    }
+
+    .status-pill.amber {
+      background: var(--amber-bg);
+      color: var(--amber-dark);
+      border: 1px solid var(--amber-border);
+    }
+
+    .status-pill.red {
+      background: var(--red-bg);
+      color: var(--red-dark);
+      border: 1px solid var(--red-border);
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    /* ============================================================
+       SECTION HEADINGS
+       ============================================================ */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .section-note {
+      font-size: 10px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       STAKEHOLDER CARDS (Page 1, Section 2)
+       ============================================================ */
+    .stakeholder-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stakeholder-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 9px 10px;
+      transition: all 0.15s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .stakeholder-card:hover {
+      border-color: var(--blue-border);
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+    }
+
+    .stakeholder-card.active {
+      border-color: var(--blue);
+      background: var(--blue-bg);
+      box-shadow: 0 0 0 1px var(--blue);
+    }
+
+    .stakeholder-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .stakeholder-role {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .role-tag {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .role-tag.red { background: var(--red-bg); color: var(--red-dark); border: 1px solid var(--red-border); }
+    .role-tag.amber { background: var(--amber-bg); color: var(--amber-dark); border: 1px solid var(--amber-border); }
+    .role-tag.blue { background: var(--blue-bg); color: var(--blue-dark); border: 1px solid var(--blue-border); }
+
+    .stakeholder-card p {
+      font-size: 10.5px;
+      color: var(--ink-secondary);
+      line-height: 1.38;
+    }
+
+    /* ============================================================
+       BEFORE & AFTER VISUAL WORKFLOW MAP (Page 1, Section 3)
+       ============================================================ */
+    .workflow-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .workflow-lane {
+      border-radius: 8px;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+    }
+
+    .workflow-lane.before {
+      background: linear-gradient(180deg, #fffafa 0%, #fef2f2 100%);
+      border-color: var(--red-border);
+    }
+
+    .workflow-lane.after {
+      background: linear-gradient(180deg, #f8fafc 0%, #ecfdf5 100%);
+      border-color: var(--emerald-border);
+    }
+
+    .lane-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+      gap: 8px;
+    }
+
+    .lane-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .lane-badge.before { color: var(--red-dark); }
+    .lane-badge.after { color: var(--emerald-dark); }
+
+    .lane-sub {
+      font-size: 9.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .flow-row {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+    }
+
+    .flow-node {
+      flex: 1;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .workflow-lane.before .flow-node {
+      border-color: #fecaca;
+    }
+
+    .workflow-lane.after .flow-node {
+      border-color: #a7f3d0;
+    }
+
+    .flow-node.highlight-node {
+      border-color: var(--blue) !important;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .flow-step {
+      font-size: 8.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    .workflow-lane.before .flow-step { color: var(--red-dark); }
+    .workflow-lane.after .flow-step { color: var(--emerald-dark); }
+
+    .flow-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .flow-desc {
+      font-size: 9.2px;
+      color: var(--ink-secondary);
+      line-height: 1.3;
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 12px;
+      color: var(--ink-muted);
+    }
+
+    .workflow-lane.before .flow-arrow { color: #ef4444; }
+    .workflow-lane.after .flow-arrow { color: #10b981; }
+
+    /* Interactive Reconciliation & Concurrency Micro-Lab */
+    .micro-lab {
+      margin-top: 7px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 7px 9px;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .bucket-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bucket-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .bucket-pills {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .bucket-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      border-radius: 4px;
+      padding: 3px 6px;
+      font-size: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--ink-secondary);
+      transition: all 0.12s ease;
+    }
+
+    .bucket-btn:hover {
+      border-color: var(--blue);
+      color: var(--ink);
+    }
+
+    .bucket-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .bucket-swatch {
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .bucket-preview {
+      font-size: 9.3px;
+      color: var(--ink-secondary);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 4px 7px;
+      line-height: 1.3;
+    }
+
+    .race-box {
+      border-left: 1px solid var(--border);
+      padding-left: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .race-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .race-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .race-btn {
+      border: 1px solid var(--blue-border);
+      background: var(--blue-bg);
+      color: var(--blue-dark);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .race-btn:hover {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .race-outcomes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .race-pill {
+      padding: 4px 6px;
+      border-radius: 4px;
+      font-size: 9px;
+      font-weight: 600;
+      line-height: 1.25;
+      border: 1px solid;
+    }
+
+    .race-pill.win {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: var(--emerald-dark);
+    }
+
+    .race-pill.lose {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-dark);
+    }
+
+    /* ============================================================
+       PILOT METRICS TABLE & GUARDRAILS (Page 1, Section 4)
+       ============================================================ */
+    .metrics-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+      font-size: 10px;
+    }
+
+    .metrics-table th {
+      background: var(--ink);
+      color: #f8fafc;
+      text-align: left;
+      padding: 6px 9px;
+      font-size: 9.2px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .metrics-table td {
+      padding: 7px 9px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--ink-secondary);
+      line-height: 1.35;
+    }
+
+    .metrics-table tr.primary-row td {
+      background: #f8fbff;
+      color: var(--ink);
+    }
+
+    .metric-big {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: inline-block;
+    }
+
+    .metric-big.red { color: var(--red-dark); }
+    .metric-big.emerald { color: var(--emerald-dark); }
+
+    .assumed-tag {
+      display: inline-block;
+      font-size: 8.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: var(--amber-bg);
+      color: var(--amber-dark);
+      border: 1px solid var(--amber-border);
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .target-tag {
+      display: inline-block;
+      font-size: 8.5px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: var(--emerald-bg);
+      color: var(--emerald-dark);
+      border: 1px solid var(--emerald-border);
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .guardrails-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 7px;
+    }
+
+    .guardrail-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--blue);
+      border-radius: 6px;
+      padding: 7px 9px;
+    }
+
+    .guardrail-card:nth-child(2) { border-top-color: var(--emerald); }
+    .guardrail-card:nth-child(3) { border-top-color: var(--amber); }
+
+    .guardrail-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .guardrail-label {
+      font-size: 9.8px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .guardrail-sub {
+      font-size: 9px;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+
+    /* Interactive Pilot Projection Strip (Screen only) */
+    .projection-strip {
+      margin-top: 7px;
+      padding: 6px 10px;
+      background: #f1f5f9;
+      border: 1px dashed var(--border-strong);
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 9.8px;
+      color: var(--ink-secondary);
+    }
+
+    .scenario-pills {
+      display: flex;
+      gap: 4px;
+    }
+
+    .scenario-btn {
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink-secondary);
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: 9px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .scenario-btn.active {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+
+    /* ============================================================
+       PAGE 2: FRONTLINE WAREHOUSE SOP
+       ============================================================ */
+    .plain-english-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 10px;
+    }
+
+    .info-panel {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 9px 11px;
+    }
+
+    .info-panel h3 {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .info-panel p {
+      font-size: 10.2px;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+      margin-bottom: 5px;
+    }
+
+    .info-panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    .trigger-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .trigger-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid var(--red-border);
+      border-left: 3px solid var(--red);
+      border-radius: 5px;
+      padding: 5px 8px;
+      font-size: 9.8px;
+    }
+
+    .trigger-name {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .trigger-example {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      background: var(--red-bg);
+      color: var(--red-dark);
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* 4 Concrete Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .step-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--blue);
+      border-radius: 7px;
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .step-card:hover {
+      border-color: var(--blue);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.08);
+    }
+
+    .step-card.checked {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      border-top-color: var(--emerald);
+    }
+
+    .step-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .step-num {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue-dark);
+    }
+
+    .step-card.checked .step-num {
+      color: var(--emerald-dark);
+    }
+
+    .step-check {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1.5px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: transparent;
+      background: #ffffff;
+    }
+
+    .step-card.checked .step-check {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    .step-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .step-desc {
+      font-size: 9.5px;
+      color: var(--ink-secondary);
+      line-height: 1.35;
+    }
+
+    /* Interactive Queue Simulator Panel */
+    .queue-sim {
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .queue-topbar {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .queue-title {
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .queue-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .q-filter {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      font-size: 9px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .q-filter.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+
+    .q-reset {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
+      color: #94a3b8;
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .q-reset:hover {
+      color: #ffffff;
+    }
+
+    .queue-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.6px;
+    }
+
+    .queue-table th {
+      background: #f1f5f9;
+      color: var(--ink-secondary);
+      text-align: left;
+      padding: 5px 8px;
+      font-size: 8.8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .queue-table td {
+      padding: 5px 8px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-secondary);
+      vertical-align: middle;
+    }
+
+    .queue-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .queue-table tr.resolved-row {
+      background: #f8fafc;
+      opacity: 0.62;
+    }
+
+    .resolve-btn {
+      border: 1px solid var(--emerald-border);
+      background: var(--emerald-bg);
+      color: var(--emerald-dark);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.12s ease;
+    }
+
+    .resolve-btn:hover:not(:disabled) {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+
+    .resolve-btn:disabled {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+      color: #64748b;
+      cursor: default;
+    }
+
+    /* Escalation Matrix */
+    .triage-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .triage-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .triage-chip {
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink-secondary);
+      font-size: 9px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .triage-chip:hover {
+      border-color: var(--blue);
+      color: var(--ink);
+    }
+
+    .triage-chip.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .escalation-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .esc-card {
+      border-radius: 7px;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+
+    .esc-card.floor {
+      background: #f6fef9;
+      border-color: var(--emerald-border);
+      border-left: 4px solid var(--emerald);
+    }
+
+    .esc-card.ops {
+      background: #fffdf5;
+      border-color: var(--amber-border);
+      border-left: 4px solid var(--amber);
+    }
+
+    .esc-card.it {
+      background: #fff8f8;
+      border-color: var(--red-border);
+      border-left: 4px solid var(--red);
+    }
+
+    .esc-card.esc-focus {
+      box-shadow: 0 0 0 2px var(--blue);
+      transform: translateY(-1px);
+    }
+
+    .esc-owner {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .esc-tier {
+      font-size: 8.8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 5px;
+      display: inline-block;
+    }
+
+    .esc-card.floor .esc-tier { color: var(--emerald-dark); }
+    .esc-card.ops .esc-tier { color: var(--amber-dark); }
+    .esc-card.it .esc-tier { color: var(--red-dark); }
+
+    .esc-card p {
+      font-size: 9.7px;
+      color: var(--ink-secondary);
+      line-height: 1.38;
+    }
+
+    .floor-golden-rule {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: 6px;
+      padding: 8px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 9.8px;
+      color: var(--ink-secondary);
+    }
+
+    .floor-golden-rule strong {
+      color: var(--ink);
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .sheet-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 6px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9px;
+      color: var(--ink-muted);
+    }
+
+    /* ============================================================
+       PRINT CSS (@page A4, 14mm margin, exact 2-page PDF)
+       ============================================================ */
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .sheet {
+        width: auto !important;
+        min-height: 268mm !important;
+        height: 268mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+
+      .sheet-body {
+        gap: 10px !important;
+      }
+
+      .flow-node,
+      .stakeholder-card,
+      .step-card,
+      .esc-card {
+        transform: none !important;
+        box-shadow: none !important;
+      }
+
+      .stakeholder-card.active {
+        background: var(--surface-subtle) !important;
+        border-color: var(--border) !important;
+      }
+
+      .flow-node.highlight-node {
+        border-color: var(--border) !important;
+      }
+
+      .workflow-lane.before .flow-node.highlight-node {
+        border-color: #fecaca !important;
+      }
+
+      .workflow-lane.after .flow-node.highlight-node {
+        border-color: #a7f3d0 !important;
+      }
+
+      .step-card.checked {
+        background: #ffffff !important;
+        border-color: var(--border) !important;
+        border-top-color: var(--blue) !important;
+      }
+
+      .step-card.checked .step-num {
+        color: var(--blue-dark) !important;
+      }
+
+      .step-card.checked .step-check {
+        background: #ffffff !important;
+        border-color: var(--border-strong) !important;
+        color: transparent !important;
+      }
+
+      .queue-table tr.resolved-row {
+        opacity: 1 !important;
+        background: #ffffff !important;
+      }
+
+      #queue-tbody tr {
+        display: table-row !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen-only Interactive Executive Toolbar -->
+  <nav class="screen-toolbar no-print" aria-label="Document Navigation and Print Controls">
+    <div class="toolbar-brand">
+      <span class="toolbar-dot"></span>
+      <span>Simpo.ai // Pilot Pack</span>
+    </div>
+    <div class="toolbar-nav">
+      <a href="#page-1" class="toolbar-link active" id="nav-p1">Page 1: Pilot Scope</a>
+      <a href="#page-2" class="toolbar-link" id="nav-p2">Page 2: Warehouse SOP</a>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn-print" onclick="window.print()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        Save as 2-Page PDF
+      </button>
+      <span class="toolbar-hint">Chrome: A4 &middot; Background graphics ON</span>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       PAGE 1: WORKFLOW TRANSFORMATION & 30-DAY PILOT SCOPE
+       ============================================================ -->
+  <section class="sheet page-break" id="page-1">
+    <div class="sheet-body">
+
+      <!-- 1. Header Banner -->
+      <header class="exec-banner">
+        <div class="banner-top">
+          <div class="eyebrow">Simpo.ai // Forward Deployed Engineering Pilot Pack</div>
+          <div class="org-pill">Proficon Labs &middot; Deployment Pack v1.0</div>
+        </div>
+        <h1>Option 1: Legacy Inventory Sync &amp; Order Portal</h1>
+        <div class="banner-meta">
+          <span>Prepared for: <strong>Industrial &amp; Hardware Supply Operations (5,000+ SKUs)</strong></span>
+          <span>Scope: <strong>30-Day Production Pilot &amp; Floor SOP</strong></span>
+        </div>
+      </header>
+
+      <!-- 2. Discovery & Problem Summary -->
+      <div>
+        <div class="section-head">
+          <div class="section-title"><span class="section-num">1</span> Discovery &amp; Operational Pain Summary</div>
+          <span class="section-note no-print">Click a stakeholder card to highlight their workflow impact</span>
+        </div>
+        <div class="stakeholder-grid">
+          <div class="stakeholder-card" data-role="owner" onclick="toggleStakeholder('owner')">
+            <div class="stakeholder-head">
+              <div class="stakeholder-role">Owner</div>
+              <span class="role-tag red">Margin Risk</span>
+            </div>
+            <p>Loses margin and trust making manual cancellation calls when orders hit empty shelves.</p>
+          </div>
+          <div class="stakeholder-card" data-role="warehouse" onclick="toggleStakeholder('warehouse')">
+            <div class="stakeholder-head">
+              <div class="stakeholder-role">Warehouse Staff</div>
+              <span class="role-tag amber">Zero Visibility</span>
+            </div>
+            <p>Has no clear visibility into why legacy desktop/Excel exports fail to sync.</p>
+          </div>
+          <div class="stakeholder-card" data-role="buyer" onclick="toggleStakeholder('buyer')">
+            <div class="stakeholder-head">
+              <div class="stakeholder-role">B2B Buyers</div>
+              <span class="role-tag blue">Trust Deficit</span>
+            </div>
+            <p>Cannot trust online stock counts before placing urgent wholesale orders.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Visual Before & After Workflow Map -->
+      <div>
+        <div class="section-head">
+          <div class="section-title"><span class="section-num">2</span> Visual Before &amp; After Workflow Map</div>
+          <span class="section-note">End-to-end transformation from fragile spreadsheet sync to atomic inventory locking</span>
+        </div>
+
+        <div class="workflow-stack">
+          <!-- BEFORE -->
+          <div class="workflow-lane before">
+            <div class="lane-header">
+              <span class="lane-badge before">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                Before (Manual &amp; Fragile)
+              </span>
+              <span class="lane-sub">Unvalidated file overwrites &amp; race-condition oversells</span>
+            </div>
+            <div class="flow-row">
+              <div class="flow-node" data-tags="warehouse">
+                <span class="flow-step">Source</span>
+                <span class="flow-title">Legacy Desktop + Excel</span>
+                <span class="flow-desc">Decade-old desktop export + manual Excel edits.</span>
+              </div>
+              <div class="flow-arrow">&rarr;</div>
+              <div class="flow-node" data-tags="warehouse">
+                <span class="flow-step">Ingest</span>
+                <span class="flow-title">Unvalidated CSV Upload</span>
+                <span class="flow-desc">No row audit; silent failures hide from floor staff.</span>
+              </div>
+              <div class="flow-arrow">&rarr;</div>
+              <div class="flow-node" data-tags="warehouse buyer">
+                <span class="flow-step">Corruption</span>
+                <span class="flow-title">SKU &amp; Stock Drift</span>
+                <span class="flow-desc">Duplicates overwrite stock; <span class="mono">"00124"</span> &rarr; <span class="mono">"124"</span>; negative/text corrupts listings.</span>
+              </div>
+              <div class="flow-arrow">&rarr;</div>
+              <div class="flow-node" data-tags="buyer">
+                <span class="flow-step">Collision</span>
+                <span class="flow-title">Dual Last-Unit Checkout</span>
+                <span class="flow-desc">Two buyers order the final unit simultaneously.</span>
+              </div>
+              <div class="flow-arrow">&rarr;</div>
+              <div class="flow-node" data-tags="warehouse">
+                <span class="flow-step">Floor</span>
+                <span class="flow-title">Empty Shelf Pick</span>
+                <span class="flow-desc">Warehouse discovers physical stock is already gone.</span>
+              </div>
+              <div class="flow-arrow">&rarr;</div>
+              <div class="flow-node" data-tags="owner buyer">
+                <span class="flow-step">Fallout</span>
+                <span class="flow-title">Owner Apology Call</span>
+                <span class="flow-desc">Manual order cancellation erodes margin &amp; buyer trust.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="workflow-lane after">
+            <div class="lane-header">
+              <span class="lane-badge after">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                After (SimpoSync Engine + Atomic Order Portal)
+              </span>
+              <span class="lane-sub">Deterministic CSV reconciliation &amp; row-locked B2B fulfillment</span>
+            </div>
+            <div class="flow-row">
+              <div class="flow-node" data-tags="warehouse">
+                <span class="flow-step">1. Ingest</span>
+                <span class="flow-title">Automated CSV Engine</span>
+                <span class="flow-desc">Transactional <span class="mono">POST /api/import</span> validates every row.</span>
+              </div>
+              <div class="flow-arrow">&rarr;</div>
+              <div class="flow-node" data-tags="warehouse">
+                <span class="flow-step">2. Classify</span>
+                <span class="flow-title">Strict 4-Bucket Audit</span>
+                <span class="flow-desc"><span class="mono">300</span> Unchanged, <span class="mono">80</span> Auto-Corrected, <span class="mono">70</span> Merged, <span class="mono">50</span> Quarantined (<span class="mono">500/500</span>).</span>
+              </div>
+              <div class="flow-arrow">&rarr;</div>
+              <div class="flow-node" data-tags="warehouse buyer">
+                <span class="flow-step">3. Preserve</span>
+                <span class="flow-title"><span class="mono">VARCHAR(50)</span> SKUs</span>
+                <span class="flow-desc">Leading zeros intact: <span class="mono">"00124"</span> != <span class="mono">"124"</span>; never merged falsely.</span>
+              </div>
+              <div class="flow-arrow">&rarr;</div>
+              <div class="flow-node" data-tags="buyer owner">
+                <span class="flow-step">4. Lock</span>
+                <span class="flow-title">MySQL Row Locking</span>
+                <span class="flow-desc">Live portal uses <span class="mono">SELECT ... FOR UPDATE</span> inside InnoDB transactions.</span>
+              </div>
+              <div class="flow-arrow">&rarr;</div>
+              <div class="flow-node" data-tags="owner warehouse buyer">
+                <span class="flow-step">5. Protect</span>
+                <span class="flow-title">Zero Oversells + Queue</span>
+                <span class="flow-desc"><span class="mono">201 Confirmed</span> vs <span class="mono">409 Out of Stock</span>; <span class="mono">"Sync Failed"</span> routed to Floor Queue.</span>
+              </div>
+            </div>
+
+            <!-- Interactive Reconciliation & Concurrency Explorer -->
+            <div class="micro-lab">
+              <div class="bucket-bar-wrap">
+                <div class="bucket-header">
+                  <span>500-Row Reconciliation Audit (<span class="mono">500 / 500 Balanced</span>)</span>
+                  <span class="no-print" style="color: var(--blue-dark); font-weight: 600;">Inspect bucket &darr;</span>
+                </div>
+                <div class="bucket-pills">
+                  <button type="button" class="bucket-btn active" data-bucket="unchanged" onclick="selectBucket('unchanged')">
+                    <span class="bucket-swatch" style="background:#059669;"></span> 300 Unchanged
+                  </button>
+                  <button type="button" class="bucket-btn" data-bucket="corrected" onclick="selectBucket('corrected')">
+                    <span class="bucket-swatch" style="background:#2563eb;"></span> 80 Auto-Corrected
+                  </button>
+                  <button type="button" class="bucket-btn" data-bucket="merged" onclick="selectBucket('merged')">
+                    <span class="bucket-swatch" style="background:#d97706;"></span> 70 Merged
+                  </button>
+                  <button type="button" class="bucket-btn" data-bucket="rejected" onclick="selectBucket('rejected')">
+                    <span class="bucket-swatch" style="background:#dc2626;"></span> 50 Quarantined
+                  </button>
+                </div>
+                <div class="bucket-preview" id="bucket-preview">
+                  <strong>Clean Import (300 rows):</strong> Valid SKU &amp; integer stock go live immediately. Leading-zero pairs like <span class="mono">"00124"</span> &amp; <span class="mono">"124"</span> remain distinct <span class="mono">VARCHAR(50)</span> keys.
+                </div>
+              </div>
+
+              <div class="race-box">
+                <div class="race-top">
+                  <span class="race-label">Last-Unit Lock (<span class="mono">SKU "00124", stock=1</span>)</span>
+                  <button type="button" class="race-btn no-print" onclick="simulateRace()">Simulate Race</button>
+                </div>
+                <div class="race-outcomes">
+                  <div class="race-pill win" id="race-buyer-a">
+                    <strong>Buyer A:</strong> <span class="mono">201 Confirmed</span><br/>Stock decremented <span class="mono">1 &rarr; 0</span>
+                  </div>
+                  <div class="race-pill lose" id="race-buyer-b">
+                    <strong>Buyer B:</strong> <span class="mono">409 Out of Stock</span><br/>Zero oversell; audit logged
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 30-Day Pilot Metric, Baseline & Target Table -->
+      <div>
+        <div class="section-head">
+          <div class="section-title"><span class="section-num">3</span> 30-Day Pilot Success Metrics &amp; Guardrails</div>
+          <span class="section-note">Explicitly separating assumed pre-pilot baseline from 30-day deployment targets</span>
+        </div>
+
+        <table class="metrics-table">
+          <thead>
+            <tr>
+              <th style="width: 22%;">Primary Pilot Metric</th>
+              <th style="width: 28%;">Operational Definition</th>
+              <th style="width: 26%;">Baseline</th>
+              <th style="width: 24%;">30-Day Pilot Target</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="primary-row">
+              <td><strong>Stock-Out Order Cancellation Rate</strong></td>
+              <td>% of B2B orders cancelled post-checkout due to empty shelves or oversold last units.</td>
+              <td>
+                <span class="metric-big red">14.0%</span> <span class="assumed-tag">Assumed</span><br/>
+                <span style="font-size: 9px; color: var(--ink-muted);"><em>Assumed baseline based on un-reconciled multi-source desktop/Excel inventory lag and simultaneous order collisions.</em></span>
+              </td>
+              <td>
+                <span class="metric-big emerald">&le; 2.8%</span> <span class="target-tag">80% Reduction</span><br/>
+                <span style="font-size: 9px; color: var(--ink-muted);">Within 30 days of deployment across 5,000+ SKUs via atomic locking &amp; daily exception triage.</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="guardrails-grid">
+          <div class="guardrail-card">
+            <div class="guardrail-val">100% Accounting</div>
+            <div class="guardrail-label">CSV Row Reconciliation</div>
+            <div class="guardrail-sub"><span class="mono">Imported + Corrected + Merged + Rejected = Total Rows</span> (zero silent drops).</div>
+          </div>
+          <div class="guardrail-card">
+            <div class="guardrail-val">0 Oversells</div>
+            <div class="guardrail-label">Negative-Stock Guardrail</div>
+            <div class="guardrail-sub">Enforced <span class="mono">stock &ge; 0</span> via <span class="mono">SELECT ... FOR UPDATE</span> row locks.</div>
+          </div>
+          <div class="guardrail-card">
+            <div class="guardrail-val">&lt; 15 Minutes</div>
+            <div class="guardrail-label">Mean Exception Resolution</div>
+            <div class="guardrail-sub">Warehouse turnaround time for <span class="mono">"Sync Failed"</span> alerts in daily queue.</div>
+          </div>
+        </div>
+
+        <div class="projection-strip no-print">
+          <span>
+            <strong>Interactive Impact Estimator (per 500 monthly B2B orders):</strong>
+            At <span id="proj-target-pct">2.8%</span> cancellation (<span id="proj-label">80% reduction</span>), saved manual cancellations = <strong style="color: var(--emerald-dark);" id="proj-saved">56 orders/mo</strong> protected.
+          </span>
+          <div class="scenario-pills">
+            <button type="button" class="scenario-btn" onclick="setScenario(70, this)">70% Cut</button>
+            <button type="button" class="scenario-btn active" onclick="setScenario(80, this)">80% Pilot Target</button>
+            <button type="button" class="scenario-btn" onclick="setScenario(90, this)">90% Stretch</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <footer class="sheet-footer">
+      <span>Proficon Labs &middot; Simpo.ai Forward Deployed Engineering &mdash; Option 1 Pilot Pack</span>
+      <span>Page 1 of 2 &middot; Workflow &amp; 30-Day Pilot Scope</span>
+    </footer>
+  </section>
+
+  <!-- ============================================================
+       PAGE 2: FRONTLINE WAREHOUSE STAFF GUIDE
+       ============================================================ -->
+  <section class="sheet" id="page-2">
+    <div class="sheet-body">
+
+      <!-- 1. Title & Purpose -->
+      <header class="sop-banner">
+        <div>
+          <div class="sop-eyebrow">Frontline Warehouse Operations &middot; Quick-Start Floor Guide</div>
+          <h1>Warehouse Floor SOP: Handling 'Sync Failed' Alerts</h1>
+          <p class="sop-subtitle">Your 3-step guide to keeping shelf counts accurate without calling IT.</p>
+        </div>
+        <div class="sop-badge-box">
+          <span class="status-pill emerald"><span class="dot"></span> MySQL Connected</span>
+          <span class="status-pill blue">Target Resolution: &lt; 15 Mins</span>
+        </div>
+      </header>
+
+      <!-- 2. What "Sync Failed" Means (Plain English) -->
+      <div>
+        <div class="section-head">
+          <div class="section-title"><span class="section-num">1</span> What "Sync Failed" Means (Plain English)</div>
+          <span class="section-note">How the system protects buyers from ordering phantom stock</span>
+        </div>
+
+        <div class="plain-english-grid">
+          <div class="info-panel">
+            <h3>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Quarantine Protects the Shelf
+            </h3>
+            <p>When the daily stock file runs, safe rows go straight to the B2B buyer portal so wholesale customers can order with confidence.</p>
+            <p>If a row is unsafe or unreadable, the system blocks <strong>just that row</strong> from going live and flags it as <span class="status-pill red" style="padding:1px 6px; font-size:8.8px;">REJECTED / Sync Failed</span> in your <strong>Warehouse Exception Queue</strong> so buyers never order phantom stock.</p>
+          </div>
+
+          <div class="info-panel">
+            <h3>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.4"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              3 Common Triggers on the Floor
+            </h3>
+            <div class="trigger-list">
+              <div class="trigger-item">
+                <span class="trigger-name">Blank part number (SKU)</span>
+                <span class="trigger-example">SKU: (empty)</span>
+              </div>
+              <div class="trigger-item">
+                <span class="trigger-name">Negative quantity</span>
+                <span class="trigger-example">Qty: -5</span>
+              </div>
+              <div class="trigger-item">
+                <span class="trigger-name">Unreadable text in quantity box</span>
+                <span class="trigger-example">"TBD" / "broken"</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Step-by-Step: What to Do Next (4 Concrete Steps) -->
+      <div>
+        <div class="section-head">
+          <div class="section-title"><span class="section-num">2</span> Step-by-Step: What to Do Next (4 Concrete Steps)</div>
+          <span class="section-note no-print">Click steps to check them off during floor walkthroughs</span>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card" onclick="toggleStep(this)">
+            <div class="step-top">
+              <span class="step-num">Step 1</span>
+              <span class="step-check no-print">&#10003;</span>
+            </div>
+            <div class="step-title">Open the Queue</div>
+            <div class="step-desc">Open the <strong>Warehouse Exception Queue</strong> tab and filter by <strong>Rejected (Sync Failed)</strong>.</div>
+          </div>
+
+          <div class="step-card" onclick="toggleStep(this)">
+            <div class="step-top">
+              <span class="step-num">Step 2</span>
+              <span class="step-check no-print">&#10003;</span>
+            </div>
+            <div class="step-title">Read the Row &amp; Reason</div>
+            <div class="step-desc">Note the exact <strong>CSV Row #</strong>, <strong>Raw SKU</strong>, and plain-English <strong>Reason</strong> (e.g., <em>"Row 412: Negative stock (-5) rejected"</em>).</div>
+          </div>
+
+          <div class="step-card" onclick="toggleStep(this)">
+            <div class="step-top">
+              <span class="step-num">Step 3</span>
+              <span class="step-check no-print">&#10003;</span>
+            </div>
+            <div class="step-title">Verify the Physical Shelf</div>
+            <div class="step-desc">Walk to the bin for that SKU and count the actual physical units on hand. Update the master desktop/Excel entry with the verified number and clean SKU.</div>
+          </div>
+
+          <div class="step-card" onclick="toggleStep(this)">
+            <div class="step-top">
+              <span class="step-num">Step 4</span>
+              <span class="step-check no-print">&#10003;</span>
+            </div>
+            <div class="step-title">Close the Loop</div>
+            <div class="step-desc">Click <strong>Resolve Exception</strong> in the dashboard to clear the alert from your active queue (and confirm merged duplicates if flagged under <strong>Merged</strong>).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Queue Walkthrough Preview -->
+      <div class="queue-sim">
+        <div class="queue-topbar">
+          <div class="queue-title">
+            <span>Warehouse Exception Queue</span>
+            <span class="status-pill amber" id="queue-counter" style="padding:1px 7px; font-size:8.5px;">3 Active Alerts</span>
+          </div>
+          <div class="queue-controls no-print">
+            <button type="button" class="q-filter active" onclick="filterQueue('ALL', this)">All (3)</button>
+            <button type="button" class="q-filter" onclick="filterQueue('REJECTED', this)">Rejected (Sync Failed)</button>
+            <button type="button" class="q-filter" onclick="filterQueue('MERGED', this)">Merged</button>
+            <button type="button" class="q-reset" onclick="resetQueue()">Reset Demo</button>
+          </div>
+        </div>
+        <table class="queue-table">
+          <thead>
+            <tr>
+              <th style="width: 11%;">CSV Row #</th>
+              <th style="width: 15%;">Raw SKU</th>
+              <th style="width: 19%;">Status</th>
+              <th style="width: 39%;">Plain-English Reason</th>
+              <th style="width: 16%;">Floor Action</th>
+            </tr>
+          </thead>
+          <tbody id="queue-tbody">
+            <tr data-status="REJECTED">
+              <td class="mono"><strong>Row 412</strong></td>
+              <td class="mono">SKU-8841</td>
+              <td><span class="status-pill red" style="padding:1px 6px; font-size:8.5px;">REJECTED / Sync Failed</span></td>
+              <td>Row 412: Negative stock (-5) rejected</td>
+              <td><button type="button" class="resolve-btn" onclick="resolveRow(this)">Resolve Exception</button></td>
+            </tr>
+            <tr data-status="REJECTED">
+              <td class="mono"><strong>Row 209</strong></td>
+              <td class="mono">SKU-3102</td>
+              <td><span class="status-pill red" style="padding:1px 6px; font-size:8.5px;">REJECTED / Sync Failed</span></td>
+              <td>Row 209: Unreadable quantity ("TBD") rejected</td>
+              <td><button type="button" class="resolve-btn" onclick="resolveRow(this)">Resolve Exception</button></td>
+            </tr>
+            <tr data-status="MERGED">
+              <td class="mono"><strong>Row 156</strong></td>
+              <td class="mono">HW-1004</td>
+              <td><span class="status-pill amber" style="padding:1px 6px; font-size:8.5px;">MERGED</span></td>
+              <td>Row 156: Duplicate SKU combined (+6 units); confirm bin total</td>
+              <td><button type="button" class="resolve-btn" onclick="resolveRow(this)">Resolve Exception</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 4. Escalation Matrix (When to Hand It to a Person) -->
+      <div>
+        <div class="section-head">
+          <div class="section-title"><span class="section-num">3</span> Escalation Matrix (When to Hand It to a Person)</div>
+          <span class="section-note">Clear ownership prevents bottlenecks on the warehouse floor</span>
+        </div>
+
+        <div class="triage-bar no-print">
+          <span class="triage-label">Quick Triage Helper:</span>
+          <button type="button" class="triage-chip" onclick="highlightEsc('floor', this)">Qty says "TBD" or -5</button>
+          <button type="button" class="triage-chip" onclick="highlightEsc('ops', this)">Merged bin mismatch</button>
+          <button type="button" class="triage-chip" onclick="highlightEsc('ops', this)">&gt;10% of daily file failed</button>
+          <button type="button" class="triage-chip" onclick="highlightEsc('it', this)">Fails 2 days after fix</button>
+          <button type="button" class="triage-chip" onclick="highlightEsc('it', this)">MySQL Disconnected pill</button>
+        </div>
+
+        <div class="escalation-grid">
+          <div class="esc-card floor" id="esc-floor">
+            <div class="esc-tier">Tier 1 &middot; Handle on the Floor</div>
+            <div class="esc-owner">Warehouse Staff</div>
+            <p>Single-row typos (<span class="mono">"TBD"</span>, <span class="mono">-5</span>), missing category tags, or one-off blank SKUs where the physical bin count is clear.</p>
+          </div>
+
+          <div class="esc-card ops" id="esc-ops">
+            <div class="esc-tier">Tier 2 &middot; Escalate to Operations</div>
+            <div class="esc-owner">Warehouse / Operations Manager</div>
+            <p>A <strong>Merged Duplicate</strong> (<span class="mono">MERGED</span>) shows a major physical count mismatch between two bins, or more than <strong>10%</strong> of a daily file fails sync.</p>
+          </div>
+
+          <div class="esc-card it" id="esc-it">
+            <div class="esc-tier">Tier 3 &middot; Escalate to Support</div>
+            <div class="esc-owner">Engineering / IT Support</div>
+            <p>The exact same SKU fails with <span class="mono">"Sync Failed"</span> across <strong>two consecutive daily syncs</strong> after you already corrected the source sheet, or the top status pill shows <strong>MySQL Disconnected</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Floor Golden Rule -->
+      <div class="floor-golden-rule">
+        <span><strong>Floor Golden Rule:</strong> Never manually force a broken row onto the buyer portal. Quarantining bad rows keeps wholesale buyers confident that every listed unit is physically on the shelf.</span>
+        <span class="status-pill blue" style="flex-shrink:0;">Goal: Clear Queue &lt; 15m</span>
+      </div>
+
+    </div>
+
+    <footer class="sheet-footer">
+      <span>Simpo.ai Warehouse Floor Quick-Reference &middot; Keep Posted at Receiving &amp; Inventory Terminals</span>
+      <span>Page 2 of 2 &middot; Frontline Warehouse Staff Guide</span>
+    </footer>
+  </section>
+
+  <script>
+    // 1. Stakeholder highlight lens on Page 1
+    let activeRole = null;
+    function toggleStakeholder(role) {
+      const cards = document.querySelectorAll('.stakeholder-card');
+      const nodes = document.querySelectorAll('.flow-node');
+
+      if (activeRole === role) {
+        activeRole = null;
+        cards.forEach(c => c.classList.remove('active'));
+        nodes.forEach(n => n.classList.remove('highlight-node'));
+        return;
+      }
+
+      activeRole = role;
+      cards.forEach(c => c.classList.toggle('active', c.dataset.role === role));
+      nodes.forEach(n => {
+        const tags = (n.dataset.tags || '').split(' ');
+        n.classList.toggle('highlight-node', tags.includes(role));
+      });
+    }
+
+    // 2. 4-Bucket Reconciliation Inspector on Page 1
+    const bucketDetails = {
+      unchanged: '<strong>Clean Import (300 rows):</strong> Valid SKU &amp; integer stock go live immediately. Leading-zero pairs like <span class="mono">"00124"</span> &amp; <span class="mono">"124"</span> remain distinct <span class="mono">VARCHAR(50)</span> keys.',
+      corrected: '<strong>Auto-Corrected (80 rows):</strong> Unit suffixes &amp; word numbers normalized safely (e.g., <span class="mono">"14 pcs" &rarr; 14</span>, <span class="mono">"twelve" &rarr; 12</span>) and logged with correction note.',
+      merged: '<strong>Merged Duplicates (70 rows):</strong> Repeat SKUs in the same file (e.g., <span class="mono">HW-1004</span>) are summed deterministically and flagged as <span class="mono">MERGED</span> for floor confirmation.',
+      rejected: '<strong>Quarantined Exceptions (50 rows):</strong> Unsafe rows (blank SKU, <span class="mono">-5</span>, <span class="mono">"TBD"</span>) are blocked from portal listings and routed to the Warehouse Exception Queue.'
+    };
+
+    function selectBucket(key) {
+      document.querySelectorAll('.bucket-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.bucket === key);
+      });
+      document.getElementById('bucket-preview').innerHTML = bucketDetails[key];
+    }
+
+    // 3. Last-Unit Concurrency Race Simulator on Page 1
+    let raceFlip = false;
+    function simulateRace() {
+      raceFlip = !raceFlip;
+      const a = document.getElementById('race-buyer-a');
+      const b = document.getElementById('race-buyer-b');
+      if (raceFlip) {
+        a.className = 'race-pill lose';
+        a.innerHTML = '<strong>Buyer A (2nd):</strong> <span class="mono">409 Out of Stock</span><br/>Lock saw <span class="mono">stock = 0</span>';
+        b.className = 'race-pill win';
+        b.innerHTML = '<strong>Buyer B (1st):</strong> <span class="mono">201 Confirmed</span><br/>Stock decremented <span class="mono">1 &rarr; 0</span>';
+      } else {
+        a.className = 'race-pill win';
+        a.innerHTML = '<strong>Buyer A (1st):</strong> <span class="mono">201 Confirmed</span><br/>Stock decremented <span class="mono">1 &rarr; 0</span>';
+        b.className = 'race-pill lose';
+        b.innerHTML = '<strong>Buyer B (2nd):</strong> <span class="mono">409 Out of Stock</span><br/>Zero oversell; audit logged';
+      }
+    }
+
+    // 4. Pilot Impact Estimator on Page 1
+    function setScenario(reductionPct, btn) {
+      document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const baseline = 14.0;
+      const targetRate = (baseline * (1 - reductionPct / 100)).toFixed(1);
+      const savedOrders = Math.round(500 * ((baseline - targetRate) / 100));
+      document.getElementById('proj-target-pct').textContent = targetRate + '%';
+      document.getElementById('proj-label').textContent = reductionPct + '% reduction';
+      document.getElementById('proj-saved').textContent = savedOrders + ' orders/mo';
+    }
+
+    // 5. Page 2 Floor Checklist
+    function toggleStep(card) {
+      card.classList.toggle('checked');
+    }
+
+    // 6. Page 2 Interactive Queue Simulator
+    let currentFilter = 'ALL';
+    function updateQueueCounter() {
+      const rows = Array.from(document.querySelectorAll('#queue-tbody tr'));
+      const activeCount = rows.filter(r => !r.classList.contains('resolved-row')).length;
+      const counter = document.getElementById('queue-counter');
+      if (activeCount === 0) {
+        counter.className = 'status-pill emerald';
+        counter.textContent = 'All Clear (0 Active)';
+      } else {
+        counter.className = 'status-pill amber';
+        counter.textContent = activeCount + (activeCount === 1 ? ' Active Alert' : ' Active Alerts');
+      }
+    }
+
+    function resolveRow(btn) {
+      const row = btn.closest('tr');
+      row.classList.add('resolved-row');
+      btn.disabled = true;
+      btn.textContent = 'Resolved \u2713';
+      updateQueueCounter();
+    }
+
+    function filterQueue(status, btn) {
+      currentFilter = status;
+      document.querySelectorAll('.q-filter').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#queue-tbody tr').forEach(row => {
+        row.style.display = (status === 'ALL' || row.dataset.status === status) ? '' : 'none';
+      });
+    }
+
+    function resetQueue() {
+      document.querySelectorAll('#queue-tbody tr').forEach(row => {
+        row.classList.remove('resolved-row');
+        row.style.display = '';
+        const btn = row.querySelector('.resolve-btn');
+        btn.disabled = false;
+        btn.textContent = 'Resolve Exception';
+      });
+      document.querySelectorAll('.q-filter').forEach((b, i) => b.classList.toggle('active', i === 0));
+      updateQueueCounter();
+    }
+
+    // 7. Page 2 Escalation Triage Highlighter
+    function highlightEsc(tier, chip) {
+      const wasActive = chip.classList.contains('active');
+      document.querySelectorAll('.triage-chip').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.esc-card').forEach(c => c.classList.remove('esc-focus'));
+      if (!wasActive) {
+        chip.classList.add('active');
+        document.getElementById('esc-' + tier).classList.add('esc-focus');
+      }
+    }
+
+    // 8. Active toolbar scroll indicator
+    window.addEventListener('scroll', () => {
+      const p2 = document.getElementById('page-2').getBoundingClientRect();
+      const onP2 = p2.top < window.innerHeight * 0.5;
+      document.getElementById('nav-p1').classList.toggle('active', !onP2);
+      document.getElementById('nav-p2').classList.toggle('active', onP2);
+    }, { passive: true });
+  </script>
+</body>
+</html>
