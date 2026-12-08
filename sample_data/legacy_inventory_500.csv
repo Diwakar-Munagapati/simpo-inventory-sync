@@ -1,0 +1,501 @@
+sku,name,category,stock
+00124,Stainless Hex Flange Bolt M8x30,Fasteners,18
+124,"Heavy-Duty Toggle Clamp 3/8""",Hand Tools,42
+00208,Precision Ball Bearing 10mm,Bearings & Motion,65
+208,"Brass Ball Valve 1/2""",Plumbing,27
+HW-2001,"Stainless Ball Bearing 3/4""",Electrical,one
+HW-1001,"Stainless Ball Bearing 3/4""",Power Tools,20
+HW-1002,"Heavy-Duty Crimping Tool 1/4""",Plumbing,33
+HW-1003,Galvanized Anchor Sleeve M8,Electrical,46
+HW-1004,Brass Thrust Washer 10mm,Hand Tools,59
+  HW-2002 ,"Heavy-Duty Crimping Tool 1/4""",Hand Tools, 4 
+HW-1005,"Carbon Steel Flange Bolt 3/8""",Safety Gear,72
+HW-1006,Insulated Ball Bearing M10,Bearings & Motion,85
+HW-1007,Precision Crimping Tool 25mm,Adhesives & Sealants,98
+HW-1008,"Industrial Anchor Sleeve 1/2""",Fasteners,111
+HW-2003,Galvanized Anchor Sleeve M8,   ,4
+HW-BAD-901,"Stainless Ball Bearing 3/4""",Power Tools,-2
+HW-1009,Zinc-Plated Thrust Washer M12,Power Tools,4
+HW-1010,Hex Flange Bolt M6,Plumbing,17
+HW-1011,"Stainless Ball Bearing 3/4""",Electrical,30
+HW-1012,"Heavy-Duty Crimping Tool 1/4""",Hand Tools,43
+ HW-2004  ,Brass Thrust Washer 10mm,,7 pcs
+HW-1013,Galvanized Anchor Sleeve M8,Safety Gear,56
+HW-1014,Brass Thrust Washer 10mm,Bearings & Motion,69
+HW-1015,"Carbon Steel Flange Bolt 3/8""",Adhesives & Sealants,82
+HW-1016,Insulated Ball Bearing M10,Fasteners,95
+HW-2005,"Carbon Steel Flange Bolt 3/8""",Adhesives & Sealants, 6 pcs 
+HW-1017,Precision Crimping Tool 25mm,Power Tools,108
+HW-1018,"Industrial Anchor Sleeve 1/2""",Plumbing,1
+HW-1019,Zinc-Plated Thrust Washer M12,Electrical,14
+HW-1020,Hex Flange Bolt M6,Hand Tools,27
+HW-2006,Insulated Ball Bearing M10,Fasteners,six
+HW-BAD-902,"Heavy-Duty Crimping Tool 1/4""",Plumbing,N/A
+HW-1021,"Stainless Ball Bearing 3/4""",Safety Gear,40
+HW-1022,"Heavy-Duty Crimping Tool 1/4""",Bearings & Motion,53
+HW-1023,Galvanized Anchor Sleeve M8,Adhesives & Sealants,66
+HW-1024,Brass Thrust Washer 10mm,Fasteners,79
+  HW-2007 ,Precision Crimping Tool 25mm,Power Tools, 9 
+HW-1025,"Carbon Steel Flange Bolt 3/8""",Power Tools,92
+HW-1026,Insulated Ball Bearing M10,Plumbing,105
+HW-1027,Precision Crimping Tool 25mm,Electrical,118
+HW-1028,"Industrial Anchor Sleeve 1/2""",Hand Tools,11
+HW-2008,"Industrial Anchor Sleeve 1/2""",,9
+HW-1029,Zinc-Plated Thrust Washer M12,Safety Gear,24
+HW-1030,Hex Flange Bolt M6,Bearings & Motion,37
+HW-1031,"Stainless Ball Bearing 3/4""",Adhesives & Sealants,50
+HW-1032,"Heavy-Duty Crimping Tool 1/4""",Fasteners,63
+ HW-2009  ,Zinc-Plated Thrust Washer M12,,12 pcs
+   ,Galvanized Anchor Sleeve M8,Electrical,4
+HW-1033,Galvanized Anchor Sleeve M8,Power Tools,76
+HW-1034,Brass Thrust Washer 10mm,Plumbing,89
+HW-1035,"Carbon Steel Flange Bolt 3/8""",Electrical,102
+HW-1036,Insulated Ball Bearing M10,Hand Tools,115
+HW-2010,Hex Flange Bolt M6,Hand Tools, 11 pcs 
+HW-1037,Precision Crimping Tool 25mm,Safety Gear,8
+HW-1038,"Industrial Anchor Sleeve 1/2""",Bearings & Motion,21
+HW-1039,Zinc-Plated Thrust Washer M12,Adhesives & Sealants,34
+HW-1040,Hex Flange Bolt M6,Fasteners,47
+HW-2011,"Stainless Ball Bearing 3/4""",Safety Gear,twelve
+HW-1041,"Stainless Ball Bearing 3/4""",Power Tools,60
+HW-1042,"Heavy-Duty Crimping Tool 1/4""",Plumbing,73
+HW-1043,Galvanized Anchor Sleeve M8,Electrical,86
+HW-1044,Brass Thrust Washer 10mm,Hand Tools,99
+  HW-2012 ,"Heavy-Duty Crimping Tool 1/4""",Bearings & Motion, 14 
+HW-BAD-904,Brass Thrust Washer 10mm,Hand Tools,-5
+HW-1045,"Carbon Steel Flange Bolt 3/8""",Safety Gear,112
+HW-1046,Insulated Ball Bearing M10,Bearings & Motion,5
+HW-1047,Precision Crimping Tool 25mm,Adhesives & Sealants,18
+HW-1048,"Industrial Anchor Sleeve 1/2""",Fasteners,31
+HW-2013,Galvanized Anchor Sleeve M8,   ,14
+HW-1049,Zinc-Plated Thrust Washer M12,Power Tools,44
+HW-1050,Hex Flange Bolt M6,Plumbing,57
+HW-1051,"Stainless Ball Bearing 3/4""",Electrical,70
+HW-1052,"Heavy-Duty Crimping Tool 1/4""",Hand Tools,83
+ HW-2014  ,Brass Thrust Washer 10mm,,17 pcs
+HW-1053,Galvanized Anchor Sleeve M8,Safety Gear,96
+HW-1054,Brass Thrust Washer 10mm,Bearings & Motion,109
+HW-1055,"Carbon Steel Flange Bolt 3/8""",Adhesives & Sealants,2
+HW-1056,Insulated Ball Bearing M10,Fasteners,15
+HW-2015,"Carbon Steel Flange Bolt 3/8""",Power Tools, 16 pcs 
+HW-BAD-905,"Carbon Steel Flange Bolt 3/8""",Safety Gear,out-of-count
+HW-1057,Precision Crimping Tool 25mm,Power Tools,28
+HW-1058,"Industrial Anchor Sleeve 1/2""",Plumbing,41
+HW-1059,Zinc-Plated Thrust Washer M12,Electrical,54
+HW-1060,Hex Flange Bolt M6,Hand Tools,67
+HW-2016,Insulated Ball Bearing M10,Plumbing,zero
+HW-1061,"Stainless Ball Bearing 3/4""",Safety Gear,80
+HW-1062,"Heavy-Duty Crimping Tool 1/4""",Bearings & Motion,93
+HW-1063,Galvanized Anchor Sleeve M8,Adhesives & Sealants,106
+HW-1064,Brass Thrust Washer 10mm,Fasteners,119
+  HW-2017 ,Precision Crimping Tool 25mm,Electrical, 19 
+HW-1065,"Carbon Steel Flange Bolt 3/8""",Power Tools,12
+HW-1066,Insulated Ball Bearing M10,Plumbing,25
+HW-1067,Precision Crimping Tool 25mm,Electrical,38
+HW-1068,"Industrial Anchor Sleeve 1/2""",Hand Tools,51
+HW-2018,"Industrial Anchor Sleeve 1/2""",,19
+,Insulated Ball Bearing M10,Bearings & Motion,7
+HW-1069,Zinc-Plated Thrust Washer M12,Safety Gear,64
+HW-1070,Hex Flange Bolt M6,Bearings & Motion,77
+HW-1071,"Stainless Ball Bearing 3/4""",Adhesives & Sealants,90
+HW-1072,"Heavy-Duty Crimping Tool 1/4""",Fasteners,103
+ HW-2019  ,Zinc-Plated Thrust Washer M12,,4 pcs
+HW-1073,Galvanized Anchor Sleeve M8,Power Tools,116
+HW-1074,Brass Thrust Washer 10mm,Plumbing,9
+HW-1075,"Carbon Steel Flange Bolt 3/8""",Electrical,22
+HW-1076,Insulated Ball Bearing M10,Hand Tools,35
+HW-2020,Hex Flange Bolt M6,Bearings & Motion, 21 pcs 
+HW-1077,Precision Crimping Tool 25mm,Safety Gear,48
+HW-1078,"Industrial Anchor Sleeve 1/2""",Bearings & Motion,61
+HW-1079,Zinc-Plated Thrust Washer M12,Adhesives & Sealants,74
+HW-1080,Hex Flange Bolt M6,Fasteners,87
+HW-2021,"Stainless Ball Bearing 3/4""",Adhesives & Sealants,five
+HW-BAD-907,Precision Crimping Tool 25mm,Adhesives & Sealants,-8
+HW-1081,"Stainless Ball Bearing 3/4""",Power Tools,100
+HW-1082,"Heavy-Duty Crimping Tool 1/4""",Plumbing,113
+HW-1083,Galvanized Anchor Sleeve M8,Electrical,6
+HW-1084,Brass Thrust Washer 10mm,Hand Tools,19
+  HW-2022 ,"Heavy-Duty Crimping Tool 1/4""",Fasteners, 24 
+HW-1085,"Carbon Steel Flange Bolt 3/8""",Safety Gear,32
+HW-1086,Insulated Ball Bearing M10,Bearings & Motion,45
+HW-1087,Precision Crimping Tool 25mm,Adhesives & Sealants,58
+HW-1088,"Industrial Anchor Sleeve 1/2""",Fasteners,71
+HW-2023,Galvanized Anchor Sleeve M8,   ,24
+HW-1089,Zinc-Plated Thrust Washer M12,Power Tools,84
+HW-1090,Hex Flange Bolt M6,Plumbing,97
+HW-1091,"Stainless Ball Bearing 3/4""",Electrical,110
+HW-1092,"Heavy-Duty Crimping Tool 1/4""",Hand Tools,3
+ HW-2024  ,Brass Thrust Washer 10mm,,9 pcs
+HW-BAD-908,"Industrial Anchor Sleeve 1/2""",Fasteners,broken
+HW-1093,Galvanized Anchor Sleeve M8,Safety Gear,16
+HW-1094,Brass Thrust Washer 10mm,Bearings & Motion,29
+HW-1095,"Carbon Steel Flange Bolt 3/8""",Adhesives & Sealants,42
+HW-1096,Insulated Ball Bearing M10,Fasteners,55
+HW-2025,"Carbon Steel Flange Bolt 3/8""",Electrical, 1 pcs 
+HW-1097,Precision Crimping Tool 25mm,Power Tools,68
+HW-1098,"Industrial Anchor Sleeve 1/2""",Plumbing,81
+HW-1099,Zinc-Plated Thrust Washer M12,Electrical,94
+HW-1100,Hex Flange Bolt M6,Hand Tools,107
+HW-2026,Insulated Ball Bearing M10,Hand Tools,ten
+HW-1101,"Stainless Ball Bearing 3/4""",Safety Gear,0
+HW-1102,"Heavy-Duty Crimping Tool 1/4""",Bearings & Motion,13
+HW-1103,Galvanized Anchor Sleeve M8,Adhesives & Sealants,26
+HW-1104,Brass Thrust Washer 10mm,Fasteners,39
+  HW-2027 ,Precision Crimping Tool 25mm,Safety Gear, 29 
+   ,Zinc-Plated Thrust Washer M12,Power Tools,10
+HW-1105,"Carbon Steel Flange Bolt 3/8""",Power Tools,52
+HW-1106,Insulated Ball Bearing M10,Plumbing,65
+HW-1107,Precision Crimping Tool 25mm,Electrical,78
+HW-1108,"Industrial Anchor Sleeve 1/2""",Hand Tools,91
+HW-2028,"Industrial Anchor Sleeve 1/2""",,29
+HW-1109,Zinc-Plated Thrust Washer M12,Safety Gear,104
+HW-1110,Hex Flange Bolt M6,Bearings & Motion,117
+HW-1111,"Stainless Ball Bearing 3/4""",Adhesives & Sealants,10
+HW-1112,"Heavy-Duty Crimping Tool 1/4""",Fasteners,23
+ HW-2029  ,Zinc-Plated Thrust Washer M12,,14 pcs
+HW-1113,Galvanized Anchor Sleeve M8,Power Tools,36
+HW-1114,Brass Thrust Washer 10mm,Plumbing,49
+HW-1115,"Carbon Steel Flange Bolt 3/8""",Electrical,62
+HW-1116,Insulated Ball Bearing M10,Hand Tools,75
+HW-2030,Hex Flange Bolt M6,Fasteners, 6 pcs 
+HW-BAD-910,Hex Flange Bolt M6,Plumbing,-11
+HW-1117,Precision Crimping Tool 25mm,Safety Gear,88
+HW-1118,"Industrial Anchor Sleeve 1/2""",Bearings & Motion,101
+HW-1119,Zinc-Plated Thrust Washer M12,Adhesives & Sealants,114
+HW-1120,Hex Flange Bolt M6,Fasteners,7
+HW-2031,"Stainless Ball Bearing 3/4""",Power Tools,thirty
+HW-1121,"Stainless Ball Bearing 3/4""",Power Tools,20
+HW-1122,"Heavy-Duty Crimping Tool 1/4""",Plumbing,33
+HW-1123,Galvanized Anchor Sleeve M8,Electrical,46
+HW-1124,Brass Thrust Washer 10mm,Hand Tools,59
+  HW-2032 ,"Heavy-Duty Crimping Tool 1/4""",Plumbing, 4 
+HW-1125,"Carbon Steel Flange Bolt 3/8""",Safety Gear,72
+HW-1126,Insulated Ball Bearing M10,Bearings & Motion,85
+HW-1127,Precision Crimping Tool 25mm,Adhesives & Sealants,98
+HW-1128,"Industrial Anchor Sleeve 1/2""",Fasteners,111
+HW-2033,Galvanized Anchor Sleeve M8,   ,34
+HW-BAD-911,"Stainless Ball Bearing 3/4""",Electrical,pending
+HW-1129,Zinc-Plated Thrust Washer M12,Power Tools,4
+HW-1130,Hex Flange Bolt M6,Plumbing,17
+HW-1131,"Stainless Ball Bearing 3/4""",Electrical,30
+HW-1132,"Heavy-Duty Crimping Tool 1/4""",Hand Tools,43
+ HW-2034  ,Brass Thrust Washer 10mm,,19 pcs
+HW-1133,Galvanized Anchor Sleeve M8,Safety Gear,56
+HW-1134,Brass Thrust Washer 10mm,Bearings & Motion,69
+HW-1135,"Carbon Steel Flange Bolt 3/8""",Adhesives & Sealants,82
+HW-1136,Insulated Ball Bearing M10,Fasteners,95
+HW-2035,"Carbon Steel Flange Bolt 3/8""",Safety Gear, 11 pcs 
+HW-1137,Precision Crimping Tool 25mm,Power Tools,108
+HW-1138,"Industrial Anchor Sleeve 1/2""",Plumbing,1
+HW-1139,Zinc-Plated Thrust Washer M12,Electrical,14
+HW-1140,Hex Flange Bolt M6,Hand Tools,27
+HW-2036,Insulated Ball Bearing M10,Bearings & Motion,four
+,"Heavy-Duty Crimping Tool 1/4""",Hand Tools,3
+HW-1141,"Stainless Ball Bearing 3/4""",Safety Gear,40
+HW-1142,"Heavy-Duty Crimping Tool 1/4""",Bearings & Motion,53
+HW-1143,Galvanized Anchor Sleeve M8,Adhesives & Sealants,66
+HW-1144,Brass Thrust Washer 10mm,Fasteners,79
+  HW-2037 ,Precision Crimping Tool 25mm,Adhesives & Sealants, 9 
+HW-1145,"Carbon Steel Flange Bolt 3/8""",Power Tools,92
+HW-1146,Insulated Ball Bearing M10,Plumbing,105
+HW-1147,Precision Crimping Tool 25mm,Electrical,118
+HW-1148,"Industrial Anchor Sleeve 1/2""",Hand Tools,11
+HW-2038,"Industrial Anchor Sleeve 1/2""",,39
+HW-1149,Zinc-Plated Thrust Washer M12,Safety Gear,24
+HW-1150,Hex Flange Bolt M6,Bearings & Motion,37
+HW-1151,"Stainless Ball Bearing 3/4""",Adhesives & Sealants,50
+HW-1152,"Heavy-Duty Crimping Tool 1/4""",Fasteners,63
+ HW-2039  ,Zinc-Plated Thrust Washer M12,,6 pcs
+HW-BAD-913,Galvanized Anchor Sleeve M8,Safety Gear,-14
+HW-1153,Galvanized Anchor Sleeve M8,Power Tools,76
+HW-1154,Brass Thrust Washer 10mm,Plumbing,89
+HW-1155,"Carbon Steel Flange Bolt 3/8""",Electrical,102
+HW-1156,Insulated Ball Bearing M10,Hand Tools,115
+HW-2040,Hex Flange Bolt M6,Plumbing, 16 pcs 
+HW-1157,Precision Crimping Tool 25mm,Safety Gear,8
+HW-1158,"Industrial Anchor Sleeve 1/2""",Bearings & Motion,21
+HW-1159,Zinc-Plated Thrust Washer M12,Adhesives & Sealants,34
+HW-1160,Hex Flange Bolt M6,Fasteners,47
+HW-2041,"Stainless Ball Bearing 3/4""",Electrical,nine
+HW-1161,"Stainless Ball Bearing 3/4""",Power Tools,60
+HW-1162,"Heavy-Duty Crimping Tool 1/4""",Plumbing,73
+HW-1163,Galvanized Anchor Sleeve M8,Electrical,86
+HW-1164,Brass Thrust Washer 10mm,Hand Tools,99
+  HW-2042 ,"Heavy-Duty Crimping Tool 1/4""",Hand Tools, 14 
+HW-BAD-914,Brass Thrust Washer 10mm,Bearings & Motion,TBD
+HW-1165,"Carbon Steel Flange Bolt 3/8""",Safety Gear,112
+HW-1166,Insulated Ball Bearing M10,Bearings & Motion,5
+HW-1167,Precision Crimping Tool 25mm,Adhesives & Sealants,18
+HW-1168,"Industrial Anchor Sleeve 1/2""",Fasteners,31
+HW-2043,Galvanized Anchor Sleeve M8,   ,4
+HW-1169,Zinc-Plated Thrust Washer M12,Power Tools,44
+HW-1170,Hex Flange Bolt M6,Plumbing,57
+HW-1171,"Stainless Ball Bearing 3/4""",Electrical,70
+HW-1172,"Heavy-Duty Crimping Tool 1/4""",Hand Tools,83
+ HW-2044  ,Brass Thrust Washer 10mm,,11 pcs
+HW-1173,Galvanized Anchor Sleeve M8,Safety Gear,96
+HW-1174,Brass Thrust Washer 10mm,Bearings & Motion,109
+HW-1175,"Carbon Steel Flange Bolt 3/8""",Adhesives & Sealants,2
+HW-1176,Insulated Ball Bearing M10,Fasteners,15
+HW-2045,"Carbon Steel Flange Bolt 3/8""",Adhesives & Sealants, 21 pcs 
+   ,"Carbon Steel Flange Bolt 3/8""",Adhesives & Sealants,6
+HW-1177,Precision Crimping Tool 25mm,Power Tools,28
+HW-1178,"Industrial Anchor Sleeve 1/2""",Plumbing,41
+HW-1179,Zinc-Plated Thrust Washer M12,Electrical,54
+HW-1180,Hex Flange Bolt M6,Hand Tools,67
+HW-2046,Insulated Ball Bearing M10,Fasteners,twenty-five
+HW-1181,"Stainless Ball Bearing 3/4""",Safety Gear,80
+HW-1182,"Heavy-Duty Crimping Tool 1/4""",Bearings & Motion,93
+HW-1183,Galvanized Anchor Sleeve M8,Adhesives & Sealants,106
+HW-1184,Brass Thrust Washer 10mm,Fasteners,119
+  HW-2047 ,Precision Crimping Tool 25mm,Power Tools, 19 
+HW-1185,"Carbon Steel Flange Bolt 3/8""",Power Tools,12
+HW-1186,Insulated Ball Bearing M10,Plumbing,25
+HW-1187,Precision Crimping Tool 25mm,Electrical,38
+HW-1188,"Industrial Anchor Sleeve 1/2""",Hand Tools,51
+HW-2048,"Industrial Anchor Sleeve 1/2""",,9
+HW-BAD-916,Insulated Ball Bearing M10,Fasteners,-2
+HW-1189,Zinc-Plated Thrust Washer M12,Safety Gear,64
+HW-1190,Hex Flange Bolt M6,Bearings & Motion,77
+HW-1191,"Stainless Ball Bearing 3/4""",Adhesives & Sealants,90
+HW-1192,"Heavy-Duty Crimping Tool 1/4""",Fasteners,103
+ HW-2049  ,Zinc-Plated Thrust Washer M12,,16 pcs
+HW-1193,Galvanized Anchor Sleeve M8,Power Tools,116
+HW-1194,Brass Thrust Washer 10mm,Plumbing,9
+HW-1195,"Carbon Steel Flange Bolt 3/8""",Electrical,22
+HW-1196,Insulated Ball Bearing M10,Hand Tools,35
+HW-2050,Hex Flange Bolt M6,Hand Tools, 1 pcs 
+HW-1197,Precision Crimping Tool 25mm,Safety Gear,48
+HW-1198,"Industrial Anchor Sleeve 1/2""",Bearings & Motion,61
+HW-1199,Zinc-Plated Thrust Washer M12,Adhesives & Sealants,74
+HW-1200,Hex Flange Bolt M6,Fasteners,87
+HW-2051,"Stainless Ball Bearing 3/4""",Safety Gear,three
+HW-BAD-917,Precision Crimping Tool 25mm,Power Tools,unknown
+HW-1201,"Stainless Ball Bearing 3/4""",Power Tools,100
+HW-1202,"Heavy-Duty Crimping Tool 1/4""",Plumbing,113
+HW-1203,Galvanized Anchor Sleeve M8,Electrical,6
+HW-1204,Brass Thrust Washer 10mm,Hand Tools,19
+  HW-2052 ,"Heavy-Duty Crimping Tool 1/4""",Bearings & Motion, 24 
+HW-1205,"Carbon Steel Flange Bolt 3/8""",Safety Gear,32
+HW-1206,Insulated Ball Bearing M10,Bearings & Motion,45
+HW-1207,Precision Crimping Tool 25mm,Adhesives & Sealants,58
+HW-1208,"Industrial Anchor Sleeve 1/2""",Fasteners,71
+HW-2053,Galvanized Anchor Sleeve M8,   ,14
+HW-1209,Zinc-Plated Thrust Washer M12,Power Tools,84
+HW-1210,Hex Flange Bolt M6,Plumbing,97
+HW-1211,"Stainless Ball Bearing 3/4""",Electrical,110
+HW-1212,"Heavy-Duty Crimping Tool 1/4""",Hand Tools,3
+ HW-2054  ,Brass Thrust Washer 10mm,,3 pcs
+,"Industrial Anchor Sleeve 1/2""",Plumbing,9
+HW-1213,Galvanized Anchor Sleeve M8,Safety Gear,16
+HW-1214,Brass Thrust Washer 10mm,Bearings & Motion,29
+HW-1215,"Carbon Steel Flange Bolt 3/8""",Adhesives & Sealants,42
+HW-1216,Insulated Ball Bearing M10,Fasteners,55
+HW-2055,"Carbon Steel Flange Bolt 3/8""",Power Tools, 6 pcs 
+HW-1217,Precision Crimping Tool 25mm,Power Tools,68
+HW-1218,"Industrial Anchor Sleeve 1/2""",Plumbing,81
+HW-1219,Zinc-Plated Thrust Washer M12,Electrical,94
+HW-1220,Hex Flange Bolt M6,Hand Tools,107
+HW-2056,Insulated Ball Bearing M10,Plumbing,eight
+HW-1221,"Stainless Ball Bearing 3/4""",Safety Gear,0
+HW-1222,"Heavy-Duty Crimping Tool 1/4""",Bearings & Motion,13
+HW-1223,Galvanized Anchor Sleeve M8,Adhesives & Sealants,26
+HW-1224,Brass Thrust Washer 10mm,Fasteners,39
+  HW-2057 ,Precision Crimping Tool 25mm,Electrical, 29 
+HW-BAD-919,Zinc-Plated Thrust Washer M12,Electrical,-5
+HW-1225,"Carbon Steel Flange Bolt 3/8""",Power Tools,52
+HW-1226,Insulated Ball Bearing M10,Plumbing,65
+HW-1227,Precision Crimping Tool 25mm,Electrical,78
+HW-1228,"Industrial Anchor Sleeve 1/2""",Hand Tools,91
+HW-2058,"Industrial Anchor Sleeve 1/2""",,19
+HW-1229,Zinc-Plated Thrust Washer M12,Safety Gear,104
+HW-1230,Hex Flange Bolt M6,Bearings & Motion,117
+HW-1231,"Stainless Ball Bearing 3/4""",Adhesives & Sealants,10
+HW-1232,"Heavy-Duty Crimping Tool 1/4""",Fasteners,23
+ HW-2059  ,Zinc-Plated Thrust Washer M12,,8 pcs
+HW-1233,Galvanized Anchor Sleeve M8,Power Tools,36
+HW-1234,Brass Thrust Washer 10mm,Plumbing,49
+HW-1235,"Carbon Steel Flange Bolt 3/8""",Electrical,62
+HW-1236,Insulated Ball Bearing M10,Hand Tools,75
+HW-2060,Hex Flange Bolt M6,Bearings & Motion, 11 pcs 
+HW-BAD-920,Hex Flange Bolt M6,Hand Tools,
+HW-1237,Precision Crimping Tool 25mm,Safety Gear,88
+HW-1238,"Industrial Anchor Sleeve 1/2""",Bearings & Motion,101
+HW-1239,Zinc-Plated Thrust Washer M12,Adhesives & Sealants,114
+HW-1240,Hex Flange Bolt M6,Fasteners,7
+HW-2061,"Stainless Ball Bearing 3/4""",Adhesives & Sealants,twenty
+HW-1241,"Stainless Ball Bearing 3/4""",Power Tools,20
+HW-1242,"Heavy-Duty Crimping Tool 1/4""",Plumbing,33
+HW-1243,Galvanized Anchor Sleeve M8,Electrical,46
+HW-1244,Brass Thrust Washer 10mm,Hand Tools,59
+  HW-2062 ,"Heavy-Duty Crimping Tool 1/4""",Fasteners, 4 
+HW-1245,"Carbon Steel Flange Bolt 3/8""",Safety Gear,72
+HW-1246,Insulated Ball Bearing M10,Bearings & Motion,85
+HW-1247,Precision Crimping Tool 25mm,Adhesives & Sealants,98
+HW-1248,"Industrial Anchor Sleeve 1/2""",Fasteners,111
+HW-2063,Galvanized Anchor Sleeve M8,   ,24
+   ,"Stainless Ball Bearing 3/4""",Safety Gear,2
+HW-1249,Zinc-Plated Thrust Washer M12,Power Tools,4
+HW-1250,Hex Flange Bolt M6,Plumbing,17
+HW-1251,"Stainless Ball Bearing 3/4""",Electrical,30
+HW-1252,"Heavy-Duty Crimping Tool 1/4""",Hand Tools,43
+ HW-2064  ,Brass Thrust Washer 10mm,,13 pcs
+HW-1253,Galvanized Anchor Sleeve M8,Safety Gear,56
+HW-1254,Brass Thrust Washer 10mm,Bearings & Motion,69
+HW-1255,"Carbon Steel Flange Bolt 3/8""",Adhesives & Sealants,82
+HW-1256,Insulated Ball Bearing M10,Fasteners,95
+HW-2065,"Carbon Steel Flange Bolt 3/8""",Electrical, 16 pcs 
+HW-1257,Precision Crimping Tool 25mm,Power Tools,108
+HW-1258,"Industrial Anchor Sleeve 1/2""",Plumbing,1
+HW-1259,Zinc-Plated Thrust Washer M12,Electrical,14
+HW-1260,Hex Flange Bolt M6,Hand Tools,27
+HW-2066,Insulated Ball Bearing M10,Hand Tools,two
+HW-BAD-922,"Heavy-Duty Crimping Tool 1/4""",Bearings & Motion,-8
+HW-1261,"Stainless Ball Bearing 3/4""",Safety Gear,40
+HW-1262,"Heavy-Duty Crimping Tool 1/4""",Bearings & Motion,53
+HW-1263,Galvanized Anchor Sleeve M8,Adhesives & Sealants,66
+HW-1264,Brass Thrust Washer 10mm,Fasteners,79
+  HW-2067 ,Precision Crimping Tool 25mm,Safety Gear, 9 
+HW-1265,"Carbon Steel Flange Bolt 3/8""",Power Tools,92
+HW-1266,Insulated Ball Bearing M10,Plumbing,105
+HW-1267,Precision Crimping Tool 25mm,Electrical,118
+HW-1268,"Industrial Anchor Sleeve 1/2""",Hand Tools,11
+HW-2068,"Industrial Anchor Sleeve 1/2""",,29
+HW-1269,Zinc-Plated Thrust Washer M12,Safety Gear,24
+HW-1270,Hex Flange Bolt M6,Bearings & Motion,37
+HW-1271,"Stainless Ball Bearing 3/4""",Adhesives & Sealants,50
+HW-1272,"Heavy-Duty Crimping Tool 1/4""",Fasteners,63
+ HW-2069  ,Zinc-Plated Thrust Washer M12,,18 pcs
+HW-BAD-923,Galvanized Anchor Sleeve M8,Adhesives & Sealants,N/A
+HW-1273,Galvanized Anchor Sleeve M8,Power Tools,76
+HW-1274,Brass Thrust Washer 10mm,Plumbing,89
+HW-1275,"Carbon Steel Flange Bolt 3/8""",Electrical,102
+HW-1276,Insulated Ball Bearing M10,Hand Tools,115
+HW-2070,Hex Flange Bolt M6,Fasteners, 21 pcs 
+HW-1277,Precision Crimping Tool 25mm,Safety Gear,8
+HW-1278,"Industrial Anchor Sleeve 1/2""",Bearings & Motion,21
+HW-1279,Zinc-Plated Thrust Washer M12,Adhesives & Sealants,34
+HW-1280,Hex Flange Bolt M6,Fasteners,47
+HW-2071,"Stainless Ball Bearing 3/4""",Power Tools,seven
+HW-1281,"Stainless Ball Bearing 3/4""",Power Tools,60
+HW-1282,"Heavy-Duty Crimping Tool 1/4""",Plumbing,73
+HW-1283,Galvanized Anchor Sleeve M8,Electrical,86
+HW-1284,Brass Thrust Washer 10mm,Hand Tools,99
+  HW-2072 ,"Heavy-Duty Crimping Tool 1/4""",Plumbing, 14 
+,Brass Thrust Washer 10mm,Fasteners,5
+HW-1285,"Carbon Steel Flange Bolt 3/8""",Safety Gear,112
+HW-1286,Insulated Ball Bearing M10,Bearings & Motion,5
+HW-1287,Precision Crimping Tool 25mm,Adhesives & Sealants,18
+HW-1288,"Industrial Anchor Sleeve 1/2""",Fasteners,31
+HW-2073,Galvanized Anchor Sleeve M8,   ,34
+HW-1289,Zinc-Plated Thrust Washer M12,Power Tools,44
+HW-1290,Hex Flange Bolt M6,Plumbing,57
+HW-1291,"Stainless Ball Bearing 3/4""",Electrical,70
+HW-1292,"Heavy-Duty Crimping Tool 1/4""",Hand Tools,83
+ HW-2074  ,Brass Thrust Washer 10mm,,5 pcs
+HW-1293,Galvanized Anchor Sleeve M8,Safety Gear,96
+HW-1294,Brass Thrust Washer 10mm,Bearings & Motion,109
+HW-1295,"Carbon Steel Flange Bolt 3/8""",Adhesives & Sealants,2
+HW-1296,Insulated Ball Bearing M10,Fasteners,15
+HW-2075,"Carbon Steel Flange Bolt 3/8""",Safety Gear, 1 pcs 
+HW-BAD-925,"Carbon Steel Flange Bolt 3/8""",Power Tools,-11
+HW-2076,Insulated Ball Bearing M10,Bearings & Motion,fifteen
+  HW-2077 ,Precision Crimping Tool 25mm,Adhesives & Sealants, 19 
+HW-2078,"Industrial Anchor Sleeve 1/2""",,39
+ HW-2079  ,Zinc-Plated Thrust Washer M12,,10 pcs
+HW-2080,Hex Flange Bolt M6,Plumbing, 6 pcs 
+ HW-1001 ,"Stainless Ball Bearing 3/4""",Power Tools,2
+HW-1002,"Heavy-Duty Crimping Tool 1/4""",Plumbing,five
+HW-1003,Galvanized Anchor Sleeve M8,Electrical,4
+HW-BAD-926,Insulated Ball Bearing M10,Plumbing,out-of-count
+HW-1004,Brass Thrust Washer 10mm,Hand Tools,6 pcs
+ HW-1005 ,"Carbon Steel Flange Bolt 3/8""",Safety Gear,6
+HW-1006,Insulated Ball Bearing M10,Bearings & Motion,five
+   ,Precision Crimping Tool 25mm,Electrical,8
+HW-1007,Precision Crimping Tool 25mm,Adhesives & Sealants,8
+HW-1008,"Industrial Anchor Sleeve 1/2""",Fasteners,10 pcs
+ HW-1009 ,Zinc-Plated Thrust Washer M12,Power Tools,10
+HW-BAD-928,"Industrial Anchor Sleeve 1/2""",Hand Tools,-14
+HW-1010,Hex Flange Bolt M6,Plumbing,five
+HW-1011,"Stainless Ball Bearing 3/4""",Electrical,12
+HW-1012,"Heavy-Duty Crimping Tool 1/4""",Hand Tools,2 pcs
+HW-BAD-929,Zinc-Plated Thrust Washer M12,Safety Gear,broken
+ HW-1013 ,Galvanized Anchor Sleeve M8,Safety Gear,14
+HW-1014,Brass Thrust Washer 10mm,Bearings & Motion,five
+HW-1015,"Carbon Steel Flange Bolt 3/8""",Adhesives & Sealants,16
+,Hex Flange Bolt M6,Bearings & Motion,1
+HW-1016,Insulated Ball Bearing M10,Fasteners,6 pcs
+ HW-1017 ,Precision Crimping Tool 25mm,Power Tools,3
+HW-1018,"Industrial Anchor Sleeve 1/2""",Plumbing,five
+HW-BAD-931,"Stainless Ball Bearing 3/4""",Adhesives & Sealants,-2
+HW-1019,Zinc-Plated Thrust Washer M12,Electrical,20
+HW-1020,Hex Flange Bolt M6,Hand Tools,10 pcs
+ HW-1021 ,"Stainless Ball Bearing 3/4""",Safety Gear,7
+HW-BAD-932,"Heavy-Duty Crimping Tool 1/4""",Fasteners,pending
+HW-1022,"Heavy-Duty Crimping Tool 1/4""",Bearings & Motion,five
+HW-1023,Galvanized Anchor Sleeve M8,Adhesives & Sealants,4
+HW-1024,Brass Thrust Washer 10mm,Fasteners,2 pcs
+   ,Galvanized Anchor Sleeve M8,Power Tools,4
+ HW-1025 ,"Carbon Steel Flange Bolt 3/8""",Power Tools,11
+HW-1026,Insulated Ball Bearing M10,Plumbing,five
+HW-1027,Precision Crimping Tool 25mm,Electrical,8
+HW-BAD-934,Brass Thrust Washer 10mm,Plumbing,-5
+HW-1028,"Industrial Anchor Sleeve 1/2""",Hand Tools,6 pcs
+ HW-1029 ,Zinc-Plated Thrust Washer M12,Safety Gear,15
+HW-1030,Hex Flange Bolt M6,Bearings & Motion,five
+HW-BAD-935,"Carbon Steel Flange Bolt 3/8""",Electrical,TBD
+HW-1031,"Stainless Ball Bearing 3/4""",Adhesives & Sealants,12
+HW-1032,"Heavy-Duty Crimping Tool 1/4""",Fasteners,10 pcs
+ HW-1033 ,Galvanized Anchor Sleeve M8,Power Tools,4
+,Insulated Ball Bearing M10,Hand Tools,7
+HW-1034,Brass Thrust Washer 10mm,Plumbing,five
+HW-1035,"Carbon Steel Flange Bolt 3/8""",Electrical,16
+HW-1036,Insulated Ball Bearing M10,Hand Tools,2 pcs
+HW-BAD-937,Precision Crimping Tool 25mm,Safety Gear,-8
+ HW-1037 ,Precision Crimping Tool 25mm,Safety Gear,8
+HW-1038,"Industrial Anchor Sleeve 1/2""",Bearings & Motion,five
+HW-1039,Zinc-Plated Thrust Washer M12,Adhesives & Sealants,20
+HW-BAD-938,"Industrial Anchor Sleeve 1/2""",Bearings & Motion,unknown
+HW-1040,Hex Flange Bolt M6,Fasteners,6 pcs
+ HW-1041 ,"Stainless Ball Bearing 3/4""",Power Tools,12
+HW-1042,"Heavy-Duty Crimping Tool 1/4""",Plumbing,five
+   ,Zinc-Plated Thrust Washer M12,Adhesives & Sealants,10
+HW-1043,Galvanized Anchor Sleeve M8,Electrical,4
+HW-1044,Brass Thrust Washer 10mm,Hand Tools,10 pcs
+ HW-1045 ,"Carbon Steel Flange Bolt 3/8""",Safety Gear,1
+HW-BAD-940,Hex Flange Bolt M6,Fasteners,-11
+HW-1046,Insulated Ball Bearing M10,Bearings & Motion,five
+HW-1047,Precision Crimping Tool 25mm,Adhesives & Sealants,8
+HW-1048,"Industrial Anchor Sleeve 1/2""",Fasteners,2 pcs
+HW-BAD-941,"Stainless Ball Bearing 3/4""",Power Tools,
+ HW-1049 ,Zinc-Plated Thrust Washer M12,Power Tools,5
+HW-1050,Hex Flange Bolt M6,Plumbing,five
+HW-1051,"Stainless Ball Bearing 3/4""",Electrical,12
+,"Heavy-Duty Crimping Tool 1/4""",Plumbing,3
+HW-1052,"Heavy-Duty Crimping Tool 1/4""",Hand Tools,6 pcs
+ HW-1053 ,Galvanized Anchor Sleeve M8,Safety Gear,9
+HW-1054,Brass Thrust Washer 10mm,Bearings & Motion,five
+HW-BAD-943,Galvanized Anchor Sleeve M8,Electrical,-14
+HW-1055,"Carbon Steel Flange Bolt 3/8""",Adhesives & Sealants,16
+HW-1056,Insulated Ball Bearing M10,Fasteners,10 pcs
+ HW-1057 ,Precision Crimping Tool 25mm,Power Tools,13
+HW-BAD-944,Brass Thrust Washer 10mm,Hand Tools,N/A
+HW-1058,"Industrial Anchor Sleeve 1/2""",Plumbing,five
+HW-1059,Zinc-Plated Thrust Washer M12,Electrical,20
+HW-1060,Hex Flange Bolt M6,Hand Tools,2 pcs
+   ,"Carbon Steel Flange Bolt 3/8""",Safety Gear,6
+ HW-1061 ,"Stainless Ball Bearing 3/4""",Safety Gear,2
+HW-1062,"Heavy-Duty Crimping Tool 1/4""",Bearings & Motion,five
+HW-1063,Galvanized Anchor Sleeve M8,Adhesives & Sealants,4
+HW-BAD-946,Insulated Ball Bearing M10,Bearings & Motion,-2
+HW-1064,Brass Thrust Washer 10mm,Fasteners,6 pcs
+ HW-1065 ,"Carbon Steel Flange Bolt 3/8""",Power Tools,6
+HW-1066,Insulated Ball Bearing M10,Plumbing,five
+HW-BAD-947,Precision Crimping Tool 25mm,Adhesives & Sealants,out-of-count
+HW-1067,Precision Crimping Tool 25mm,Electrical,8
+HW-1068,"Industrial Anchor Sleeve 1/2""",Hand Tools,10 pcs
+ HW-1069 ,Zinc-Plated Thrust Washer M12,Safety Gear,10
+,"Industrial Anchor Sleeve 1/2""",Fasteners,9
+HW-1070,Hex Flange Bolt M6,Bearings & Motion,five
+HW-BAD-949,Zinc-Plated Thrust Washer M12,Power Tools,-5
+HW-BAD-950,Hex Flange Bolt M6,Plumbing,broken
